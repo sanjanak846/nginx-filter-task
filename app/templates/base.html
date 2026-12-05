@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | Demo Farm Store</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <a class="brand" href="/">&#127793; Demo Farm Store</a>
+    <div><a href="/">Home</a><a href="/search">Search</a><a href="/login">Login</a></div>
+  </nav>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>Demo project. All data is dummy data.</footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h2>Search products</h2>
+<form class="searchbar" method="get" action="/search">
+  <input name="q" value="{{ q }}" placeholder="Try: seeds" aria-label="Search">
+  <button>Search</button>
+</form>
+<div class="grid">
+  {% for name, price in rows %}
+  <div class="card"><h3>{{ name }}</h3><p class="price">&#8377;{{ price }}</p></div>
+  {% endfor %}
+</div>
+{% if q and not rows %}<p>No results found.</p>{% endif %}
+{% endblock %}
