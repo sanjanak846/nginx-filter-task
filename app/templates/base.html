@@ -3,15 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{% endblock %} | Demo Farm Store</title>
+  <title>{% block title %}{% endblock %} | GreenLeaf Farm Store</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <nav>
-    <a class="brand" href="/">&#127793; Demo Farm Store</a>
-    <div><a href="/">Home</a><a href="/search">Search</a><a href="/login">Login</a></div>
+  <div class="topbar">
+    <div class="wrap"><span>Free delivery on orders above ₹999</span><span>Demo project · dummy data only</span></div>
+  </div>
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="logo" href="/">
+        <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M16 3c7 4 10 10 7 17-2 4-5 7-7 9-2-2-5-5-7-9C6 13 9 7 16 3z" fill="none" stroke="#16a34a" stroke-width="2"/><path d="M16 9v18M16 15l-4-3M16 20l5-4" stroke="#16a34a" stroke-width="2" fill="none"/></svg>
+        <span>GreenLeaf<small>Farm Store</small></span>
+      </a>
+      <form class="head-search" method="get" action="/search" role="search">
+        <input name="q" placeholder="Search seeds, fertilizers, tools..." aria-label="Search products">
+        <button aria-label="Search">Search</button>
+      </form>
+      <div class="head-links">
+        <a href="/login">Login</a>
+        <a href="/search" class="cart">🛒 Cart <span id="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+  <nav class="nav">
+    <div class="wrap">
+      <a href="/">Home</a>
+      <a href="/search">All products</a>
+      {% for c in categories %}<a href="/search?category={{ c }}">{{ c }}</a>{% endfor %}
+      <a href="/login" class="nav-right">My account</a>
+    </div>
   </nav>
   <main>{% block content %}{% endblock %}</main>
-  <footer>Demo project. All data is dummy data.</footer>
+  <footer class="footer">
+    <div class="wrap">
+      <div><strong>GreenLeaf Farm Store</strong><p>A demo storefront built for a security project.</p></div>
+      <div><strong>Shop</strong>{% for c in categories %}<a href="/search?category={{ c }}">{{ c }}</a>{% endfor %}</div>
+      <div><strong>Account</strong><a href="/login">Login</a><a href="/search">Search</a></div>
+    </div>
+    <p class="copy">© 2026 Demo project. No real products, prices or users.</p>
+  </footer>
+  <script>
+    // Demo cart counter: lives only in this browser tab
+    var count = 0;
+    try { count = parseInt(sessionStorage.getItem("cart") || "0", 10) || 0; } catch (e) {}
+    var badge = document.getElementById("cart-count");
+    badge.textContent = count;
+    document.addEventListener("click", function (e) {
+      if (!e.target.classList.contains("add")) return;
+      count += 1; badge.textContent = count;
+      try { sessionStorage.setItem("cart", count); } catch (err) {}
+      e.target.textContent = "Added ✓";
+      setTimeout(function () { e.target.textContent = "Add to cart"; }, 1200);
+    });
+  </script>
 </body>
 </html>
+

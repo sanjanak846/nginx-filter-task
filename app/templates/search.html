@@ -1,15 +1,49 @@
 {% extends "base.html" %}
-{% block title %}Search{% endblock %}
+{% block title %}Products{% endblock %}
 {% block content %}
-<h2>Search products</h2>
-<form class="searchbar" method="get" action="/search">
-  <input name="q" value="{{ q }}" placeholder="Try: seeds" aria-label="Search">
-  <button>Search</button>
-</form>
-<div class="grid">
-  {% for name, price in rows %}
-  <div class="card"><h3>{{ name }}</h3><p class="price">&#8377;{{ price }}</p></div>
-  {% endfor %}
+<div class="wrap shop">
+  <aside class="filters">
+    <form method="get" action="/search">
+      <h3>Filters</h3>
+      <input type="hidden" name="q" value="{{ q }}">
+      <h4>Product type</h4>
+      {% for c in categories %}
+      <label class="check"><input type="checkbox" name="category" value="{{ c }}" {{ 'checked' if c in cats }}> {{ c }}</label>
+      {% endfor %}
+      <h4>Brand</h4>
+      {% for b in all_brands %}
+      <label class="check"><input type="checkbox" name="brand" value="{{ b }}" {{ 'checked' if b in brands }}> {{ b }}</label>
+      {% endfor %}
+      <h4>Price range (₹)</h4>
+      <div class="range">
+        <input type="number" name="min" min="0" placeholder="Min" value="{{ min_p if min_p is not none }}" aria-label="Minimum price">
+        <input type="number" name="max" min="0" placeholder="Max" value="{{ max_p if max_p is not none }}" aria-label="Maximum price">
+      </div>
+      <button class="btn full">Apply filters</button>
+      <a class="clear" href="/search">Clear all</a>
+    </form>
+  </aside>
+
+  <section class="results">
+    <form class="bigsearch" method="get" action="/search">
+      <input name="q" value="{{ q }}" placeholder="Search product" aria-label="Search product">
+      <button>Search</button>
+    </form>
+    <p class="count">{{ total }} product{{ '' if total == 1 else 's' }} found</p>
+    {% if rows %}
+    <div class="products">
+      {% for p in rows %}{% include "_product.html" %}{% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">No results found. Try fewer filters.</p>
+    {% endif %}
+    {% if pages > 1 %}
+    <nav class="pager" aria-label="Pages">
+      {% for n in range(1, pages + 1) %}
+      <a href="{{ url_for('search', page=n, **keep) }}" class="{{ 'on' if n == page }}">{{ n }}</a>
+      {% endfor %}
+    </nav>
+    {% endif %}
+  </section>
 </div>
-{% if q and not rows %}<p>No results found.</p>{% endif %}
 {% endblock %}

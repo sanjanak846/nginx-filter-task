@@ -1,14 +1,35 @@
 {% extends "base.html" %}
 {% block title %}Home{% endblock %}
 {% block content %}
-<section class="hero">
-  <h1>Everything your farm needs</h1>
-  <p>Seeds, irrigation kits and tools in one place.</p>
-  <a class="btn" href="/search">Browse products</a>
-</section>
-<section class="grid">
-  <div class="card"><h3>Seeds</h3><p>Rice and wheat seeds for the season.</p></div>
-  <div class="card"><h3>Irrigation</h3><p>Drip kits that help save water.</p></div>
-  <div class="card"><h3>Tools</h3><p>Sprayers for everyday field work.</p></div>
-</section>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <span class="pill">New season offers</span>
+      <h1>Quality inputs for a healthier harvest</h1>
+      <p>Seeds, fertilizers, crop protection and tools, all in one place.</p>
+      <a class="btn" href="/search">Shop now</a>
+      <a class="btn ghost" href="/search?category=Seeds">View seeds</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">🌱</div>
+  </section>
+
+  <div class="section-head"><h2>Product categories</h2><a href="/search">View all →</a></div>
+  <section class="tiles">
+    <a class="tile t1" href="/search?category=Seeds"><span>🌾</span>Seeds</a>
+    <a class="tile t2" href="/search?category=Fertilizers"><span>🪴</span>Fertilizers</a>
+    <a class="tile t3" href="/search?category=Pesticides"><span>🛡️</span>Pesticides</a>
+    <a class="tile t4" href="/search?category=Tools"><span>⛏️</span>Tools</a>
+  </section>
+
+  <section class="promos">
+    <div class="promo p1"><h3>Grow your future with quality seeds</h3><a class="btn small" href="/search?category=Seeds">Shop now</a></div>
+    <div class="promo p2"><h3>Powerful protection against pests</h3><a class="btn small" href="/search?category=Pesticides">Shop now</a></div>
+    <div class="promo p3"><h3>Nourish every crop naturally</h3><a class="btn small" href="/search?category=Fertilizers">Shop now</a></div>
+  </section>
+
+  <div class="section-head"><h2>Latest products</h2><a href="/search">See more →</a></div>
+  <section class="products">
+    {% for p in latest %}{% include "_product.html" %}{% endfor %}
+  </section>
+</div>
 {% endblock %}

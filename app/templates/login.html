@@ -1,13 +1,24 @@
 {% extends "base.html" %}
 {% block title %}Login{% endblock %}
 {% block content %}
-<div class="card narrow">
-  <h2>Welcome back</h2>
-  <form method="post" action="/login">
-    <input name="username" placeholder="Username" aria-label="Username" required>
-    <input name="password" type="password" placeholder="Password" aria-label="Password" required>
-    <button>Login</button>
-  </form>
-  <p class="message">{{ message }}</p>
-</div>
+<section class="login-bg">
+  <div class="login-card">
+    <svg viewBox="0 0 32 32" width="54" height="54" aria-hidden="true"><path d="M16 3c7 4 10 10 7 17-2 4-5 7-7 9-2-2-5-5-7-9C6 13 9 7 16 3z" fill="none" stroke="#10a37f" stroke-width="1.6"/><path d="M16 9v18M16 15l-4-3M16 20l5-4" stroke="#10a37f" stroke-width="1.6" fill="none"/></svg>
+    <h1>Welcome back!</h1>
+    <form method="post" action="/login">
+      <label for="username">Login</label>
+      <input id="username" name="username" placeholder="Username" autocomplete="username" required>
+      <div class="label-row"><label for="password">Password</label><a href="#" onclick="return false">Forgot password?</a></div>
+      <div class="pw">
+        <input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+        <button type="button" class="eye" aria-label="Show or hide password"
+          onclick="var f=document.getElementById('password');f.type=f.type==='password'?'text':'password'">👁</button>
+      </div>
+      <button class="signin">Sign In</button>
+    </form>
+    {% if message %}<p class="msg {{ 'good' if ok else 'bad' }}">{{ message }}</p>{% endif %}
+    <p class="small-text">Demo account: <b>demo</b> / <b>demo123</b> (fake)</p>
+    <p class="small-text">Don't have an account? <a href="#" onclick="return false">Sign up</a></p>
+  </div>
+</section>
 {% endblock %}
