@@ -50,7 +50,6 @@ flowchart LR
 | **403** | **Nginx** blocked the request because of a rule |
 | **429** | **Nginx** rejected the request because the rate limit was exceeded |
 
-![Project structure in VS Code](screenshots/01-project-structure.png)
 
 ## 2. Tech stack
 
@@ -216,6 +215,7 @@ Expected: `HTTP/1.1 200 OK`.
 **Website:** on the search page enter `' OR '1'='1` and press Search. Nginx returns a **403 Forbidden** page.
 
 ![Website: SQLi blocked](screenshots/07-web-sqli-403.png)
+![Website: SQLi blocked](screenshots/07.1-web-sqli-403.png)
 
 **PowerShell:**
 ```powershell
@@ -225,6 +225,7 @@ curl.exe -i --get --data-urlencode "q=UNION SELECT" http://127.0.0.1:8081/search
 Expected: `403 Forbidden` for both. Flask never receives these requests.
 
 ![PowerShell: SQLi 403](screenshots/11-ps-sqli-403.png)
+![PowerShell: SQLi 403](screenshots/11.1-ps-sqli-403.png)
 
 ### Demo 3: Sensitive path discovery (blocked, 403)
 
@@ -246,12 +247,16 @@ curl.exe -i http://127.0.0.1:8081/wp-admin
 Expected: `403 Forbidden` for all three.
 
 ![PowerShell: paths 403](screenshots/12-ps-paths-403.png)
+![PowerShell: paths 403](screenshots/12.1-ps-paths-403.png)
+![PowerShell: paths 403](screenshots/12.2-ps-paths-403.png)
 
 ### Demo 4: Scanner user agent (blocked, 403)
 
 **Website (optional):** a browser sets its own user agent. In Chrome, open DevTools, then **More tools, Network conditions**, untick *Use browser default*, enter `sqlmap`, and reload the home page.
 
-![Website: scanner user agent blocked](screenshots/13b-web-useragent-403.png)
+![Website: scanner user agent blocked](screenshots/13-ps-useragent.png)
+![Website: scanner user agent blocked](screenshots/13.1-ps-useragent.png)
+![Website: scanner user agent blocked](screenshots/13.2-ps-useragent.png)
 
 **PowerShell:**
 ```powershell
@@ -261,7 +266,6 @@ curl.exe -i -A "Mozilla/5.0" http://127.0.0.1:8081/     # normal agent, for comp
 ```
 Expected: `403`, `403`, then `200 OK`.
 
-![PowerShell: user agents](screenshots/13-ps-useragent.png)
 
 ### Demo 5: Repeated login attempts (401 then 429)
 
@@ -357,6 +361,7 @@ What did not work perfectly, reported as found:
 
 ## 12. Author
 
-**Name:** `<your name>`
+**Name:** `<SANJANA K>`
 **Programme:** B.Tech CSE (Cyber Security), VIT Vellore
+**Task:** Samunnati selection task, Cyber Security Pod
 
