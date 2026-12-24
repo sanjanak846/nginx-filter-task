@@ -1,7 +1,6 @@
 # Host, Log and Filter a Simple Website
 
-**Samunnati | Information Security | Cyber Security Pod: Application Security Hardening Program**
-Student selection task, individual work.
+**Information Security | Cyber Security Pod: Application Security Hardening Program**
 
 A small farm-store website placed behind an **Nginx reverse proxy** that:
 
@@ -361,7 +360,6 @@ What did not work perfectly, reported as found:
 
 ## 12. Author
 
-**Name:** `<SANJANA K>`
+**Name:** `SANJANA K`
 **Programme:** B.Tech CSE (Cyber Security), VIT Vellore
-**Task:** Samunnati selection task, Cyber Security Pod
 
